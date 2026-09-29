@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import projects from "@/content/projects";
+import allProjects from "@/content/projects";
 import SectionCard from "./SectionCard";
 
 function PlusIcon({ open }: { open: boolean }) {
@@ -34,6 +34,8 @@ function ArrowIcon() {
     </svg>
   );
 }
+
+const projects = allProjects.filter((project) => project.featured);
 
 function Projects() {
   const [openId, setOpenId] = useState<string | null>(null);

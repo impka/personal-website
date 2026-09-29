@@ -1,5 +1,7 @@
 export default interface Project {
   id: string;
+  // only featured projects are shown on the site; the rest stay here so they're easy to bring back
+  featured: boolean;
   title: string;
   year: number;
   description: string;

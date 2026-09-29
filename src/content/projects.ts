@@ -3,6 +3,7 @@ import type Project from "@/types/project";
 const projects: Project[] = [
   {
     id: "uav-detection",
+    featured: true,
     title: "UAV Detection Paper",
     year: 2025,
     description:
@@ -18,39 +19,8 @@ const projects: Project[] = [
     links: [{ label: "Read the paper", href: "/UAV_paper.pdf" }],
   },
   {
-    id: "waldo",
-    title: "Where's Waldo Website",
-    year: 2025,
-    description:
-      "Find Waldo in the browser. The React client runs the game and page routing with React Router. An Express server backed by Prisma stores the game data, and Multer handles image uploads.",
-    stack: ["React", "React Router", "Express", "Prisma", "Multer"],
-    image: {
-      src: "/project_images/waldo.png",
-      width: 630,
-      height: 420,
-      alt: "Cartoon of Waldo waving in his red and white striped shirt",
-    },
-    links: [{ label: "View on GitHub", href: "https://github.com/impka/waldo" }],
-  },
-  {
-    id: "mine-nn",
-    title: "Mine Neural Network",
-    year: 2025,
-    description:
-      "Classifies landmine types from the UCI Land Mines dataset, which pairs sensor voltage and height readings with soil type. The model is evaluated with 10-fold cross-validation, and the repo includes the confusion matrix and training-history plots.",
-    stack: ["Python", "PyTorch"],
-    image: {
-      src: "/project_images/landmine.jpeg",
-      width: 277,
-      height: 182,
-      alt: "A round metal landmine partly buried in dry soil",
-    },
-    links: [
-      { label: "View on GitHub", href: "https://github.com/impka/Mine_NN" },
-    ],
-  },
-  {
     id: "blog-api",
+    featured: true,
     title: "Blog API",
     year: 2025,
     description:
@@ -68,6 +38,7 @@ const projects: Project[] = [
   },
   {
     id: "personal-website",
+    featured: true,
     title: "Personal Website",
     year: 2025,
     description:
@@ -84,6 +55,41 @@ const projects: Project[] = [
         label: "View on GitHub",
         href: "https://github.com/impka/personal-website",
       },
+    ],
+  },
+  // not featured: Waldo has no README yet, and Mine NN is covered better by the UAV paper
+  {
+    id: "waldo",
+    featured: false,
+    title: "Where's Waldo Website",
+    year: 2025,
+    description:
+      "Find Waldo in the browser. The React client runs the game and page routing with React Router. An Express server backed by Prisma stores the game data, and Multer handles image uploads.",
+    stack: ["React", "React Router", "Express", "Prisma", "Multer"],
+    image: {
+      src: "/project_images/waldo.png",
+      width: 630,
+      height: 420,
+      alt: "Cartoon of Waldo waving in his red and white striped shirt",
+    },
+    links: [{ label: "View on GitHub", href: "https://github.com/impka/waldo" }],
+  },
+  {
+    id: "mine-nn",
+    featured: false,
+    title: "Mine Neural Network",
+    year: 2025,
+    description:
+      "Classifies landmine types from the UCI Land Mines dataset, which pairs sensor voltage and height readings with soil type. The model is evaluated with 10-fold cross-validation, and the repo includes the confusion matrix and training-history plots.",
+    stack: ["Python", "PyTorch"],
+    image: {
+      src: "/project_images/landmine.jpeg",
+      width: 277,
+      height: 182,
+      alt: "A round metal landmine partly buried in dry soil",
+    },
+    links: [
+      { label: "View on GitHub", href: "https://github.com/impka/Mine_NN" },
     ],
   },
 ];
