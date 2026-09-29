@@ -6,7 +6,8 @@ export default interface Project {
   year: number;
   description: string;
   stack: string[];
-  image: {
+  // optional: projects without a picture show their text full width
+  image?: {
     src: string;
     width: number;
     height: number;
@@ -15,4 +16,6 @@ export default interface Project {
     fit?: "cover" | "contain";
   };
   links: { label: string; href: string }[];
+  // shown when there's nothing to link to, e.g. why the code isn't public
+  note?: string;
 }

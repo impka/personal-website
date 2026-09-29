@@ -92,14 +92,18 @@ function Projects() {
                 className={`grid transition-[grid-template-rows] duration-400 ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <div className="overflow-hidden">
-                  <div className="grid gap-6 px-1.5 pt-1 pb-8 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-10">
-                    <Image
-                      src={project.image.src}
-                      width={project.image.width}
-                      height={project.image.height}
-                      alt={project.image.alt}
-                      className={`w-full aspect-[3/2] rounded-2xl ${project.image.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}
-                    />
+                  <div
+                    className={`grid gap-6 px-1.5 pt-1 pb-8 lg:gap-10 ${project.image ? "lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" : ""}`}
+                  >
+                    {project.image && (
+                      <Image
+                        src={project.image.src}
+                        width={project.image.width}
+                        height={project.image.height}
+                        alt={project.image.alt}
+                        className={`w-full aspect-[3/2] rounded-2xl ${project.image.fit === "contain" ? "object-contain bg-white" : "object-cover"}`}
+                      />
+                    )}
                     <div className="grid gap-4 content-start">
                       <p className="max-w-prose text-neutral-700 dark:text-neutral-300">
                         {project.description}
@@ -119,20 +123,27 @@ function Projects() {
                           ))}
                         </ul>
                       </div>
-                      <div className="flex flex-wrap gap-2.5 pt-1">
-                        {project.links.map((link) => (
-                          <a
-                            key={link.href}
-                            href={link.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 transition-colors"
-                          >
-                            {link.label}
-                            <ArrowIcon />
-                          </a>
-                        ))}
-                      </div>
+                      {project.note && (
+                        <p className="font-mono text-xs text-neutral-500">
+                          {project.note}
+                        </p>
+                      )}
+                      {project.links.length > 0 && (
+                        <div className="flex flex-wrap gap-2.5 pt-1">
+                          {project.links.map((link) => (
+                            <a
+                              key={link.href}
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium bg-black text-white hover:bg-neutral-800 dark:bg-white dark:text-black dark:hover:bg-neutral-200 transition-colors"
+                            >
+                              {link.label}
+                              <ArrowIcon />
+                            </a>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>

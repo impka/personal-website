@@ -19,22 +19,26 @@ const projects: Project[] = [
     links: [{ label: "Read the paper", href: "/UAV_paper.pdf" }],
   },
   {
-    id: "blog-api",
+    id: "espresso-compiler",
     featured: true,
-    title: "Blog API",
-    year: 2025,
+    title: "Espresso Compiler",
+    year: 2026,
     description:
-      "Create, read, update and delete blog posts through a RESTful Express API. Posts are stored in a SQL database through Prisma, and writes are protected with JWT auth tokens issued by Passport.js. Next up: a frontend overhaul and a move from JWT to OAuth.",
-    stack: ["Express", "TypeScript", "React", "Passport.js", "Prisma"],
-    image: {
-      src: "/project_images/api_rest.png",
-      width: 1155,
-      height: 656,
-      alt: "Blue cloud logo reading API {REST}",
-    },
-    links: [
-      { label: "View on GitHub", href: "https://github.com/impka/blog-api" },
-    ],
+      "A six-phase compiler for Espresso, a subset of Java, built for UNLV's compilers course. A JFlex scanner and CUP parser build the syntax tree, then separate passes resolve names, check types and enforce access modifiers. The final phase generates JVM assembly (Jasmin) for expressions, control flow and method calls.",
+    stack: ["Java", "JFlex", "CUP", "Jasmin", "JVM bytecode"],
+    links: [],
+    note: "Course project, so the code isn't public.",
+  },
+  {
+    id: "irl-queues",
+    featured: true,
+    title: "IRL Queues",
+    year: 2026,
+    description:
+      "A REST API for organizing local meetups, in progress. People post meetups with a location, RSVP, and discuss them in threaded comments, and a PostGIS radius query finds meetups nearby. Accounts use JWT auth with Argon2-hashed passwords, only authors can edit their posts and comments, and the whole stack runs in Docker Compose.",
+    stack: ["TypeScript", "NestJS", "Prisma", "PostgreSQL", "PostGIS", "Docker"],
+    links: [],
+    note: "In progress. The repo is private for now.",
   },
   {
     id: "personal-website",
@@ -57,7 +61,26 @@ const projects: Project[] = [
       },
     ],
   },
-  // not featured: Waldo has no README yet, and Mine NN is covered better by the UAV paper
+  // not featured: Blog API and Waldo are Odin Project course assignments (IRL Queues shows the
+  // same skills better), and Mine NN is covered better by the UAV paper
+  {
+    id: "blog-api",
+    featured: false,
+    title: "Blog API",
+    year: 2025,
+    description:
+      "Create, read, update and delete blog posts through a RESTful Express API. Posts are stored in a SQL database through Prisma, and writes are protected with JWT auth tokens issued by Passport.js. Next up: a frontend overhaul and a move from JWT to OAuth.",
+    stack: ["Express", "TypeScript", "React", "Passport.js", "Prisma"],
+    image: {
+      src: "/project_images/api_rest.png",
+      width: 1155,
+      height: 656,
+      alt: "Blue cloud logo reading API {REST}",
+    },
+    links: [
+      { label: "View on GitHub", href: "https://github.com/impka/blog-api" },
+    ],
+  },
   {
     id: "waldo",
     featured: false,
