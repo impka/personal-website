@@ -1,6 +1,6 @@
 "use client";
 
-import { Environment } from "@react-three/drei";
+import { Environment, PerformanceMonitor } from "@react-three/drei";
 import { Canvas, useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 import Bulb from "./Bulb";
@@ -26,11 +26,11 @@ function WavyPlane() {
       const geometry = geometryRef.current;
 
       const position = geometry.attributes.position;
-      const count = position.count;
+      const array = position.array as Float32Array;
 
-      for (let i = 0; i < count; i++) {
-        const x = position.getX(i);
-        const y = position.getY(i);
+      for (let i = 0; i < array.length; i += 3) {
+        const x = array[i];
+        const y = array[i + 1];
 
         // base wave motion
         const wave =
@@ -39,7 +39,7 @@ function WavyPlane() {
         // smooth noise variation
         const noise = noise3D(x * 0.3, y * 0.3, time * 0.5) * 1.5;
 
-        position.setZ(i, wave + noise);
+        array[i + 2] = wave + noise;
       }
 
       position.needsUpdate = true;
@@ -69,6 +69,9 @@ export default function Scene({ onLoaded }: { onLoaded: () => void }) {
   const { value } = useContext<LightContextType>(LightContext);
   const containerRef = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(true);
+  // the canvas is 150vh tall, so at a 2x pixel ratio it fills ~6x the pixels of a 1x screen;
+  // cap it at 1.5 and drop to 1 if the frame rate falls
+  const [dpr, setDpr] = useState(1.5);
 
   // stop rendering once the scene is scrolled out of view
   useEffect(() => {
@@ -84,8 +87,10 @@ export default function Scene({ onLoaded }: { onLoaded: () => void }) {
     <div ref={containerRef} className="h-[150vh] relative z-0">
       <Canvas
         frameloop={visible ? "always" : "never"}
+        dpr={[1, dpr]}
         camera={{ position: [0, 0, 100], fov: 50 }}
       >
+        <PerformanceMonitor onDecline={() => setDpr(1)} />
         <Bulb onLoaded={onLoaded} />
         <WavyPlane />
         <Environment
