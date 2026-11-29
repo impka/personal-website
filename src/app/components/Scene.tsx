@@ -11,17 +11,34 @@ import { createNoise3D } from "simplex-noise";
 
 const noise3D = createNoise3D();
 
-function WavyPlane() {
+// software WebGL (no usable GPU) can't animate a full-screen scene smoothly
+const SOFTWARE_RENDERER =
+  /swiftshader|basic render|llvmpipe|softpipe|software/i;
+
+function isSoftwareRenderer(gl: THREE.WebGLRenderer) {
+  const ctx = gl.getContext();
+  const info = ctx.getExtension("WEBGL_debug_renderer_info");
+  const renderer = ctx.getParameter(
+    info ? info.UNMASKED_RENDERER_WEBGL : ctx.RENDERER,
+  );
+  return typeof renderer === "string" && SOFTWARE_RENDERER.test(renderer);
+}
+
+function WavyPlane({ animate }: { animate: boolean }) {
   const meshRef = useRef<THREE.Mesh | null>(null);
   const { value } = useContext<LightContextType>(LightContext);
   // plane geometry
   const geometryRef = useRef<THREE.PlaneGeometry | null>(null);
   // own elapsed time: R3F resets its clock whenever the frameloop is paused
   const elapsed = useRef(0);
+  // when not animating, shape the wave once and then leave it still
+  const shaped = useRef(false);
 
   useFrame((_, delta) => {
+    if (!animate && shaped.current) return;
     if (geometryRef.current && meshRef.current) {
-      elapsed.current += delta;
+      shaped.current = true;
+      if (animate) elapsed.current += delta;
       const time = elapsed.current;
       const geometry = geometryRef.current;
 
@@ -44,7 +61,7 @@ function WavyPlane() {
 
       position.needsUpdate = true;
       // scale by frame time so the spin speed doesn't depend on refresh rate
-      meshRef.current.rotation.z += 0.006 * delta;
+      if (animate) meshRef.current.rotation.z += 0.006 * delta;
     }
   });
 
@@ -72,6 +89,8 @@ export default function Scene({ onLoaded }: { onLoaded: () => void }) {
   // the canvas is 150vh tall, so at a 2x pixel ratio it fills ~6x the pixels of a 1x screen;
   // cap it at 1.5 and drop to 1 if the frame rate falls
   const [dpr, setDpr] = useState(1.5);
+  // without a GPU, render only when something changes (bulb drag/toggle) instead of every frame
+  const [software, setSoftware] = useState(false);
 
   // stop rendering once the scene is scrolled out of view
   useEffect(() => {
@@ -86,13 +105,14 @@ export default function Scene({ onLoaded }: { onLoaded: () => void }) {
   return (
     <div ref={containerRef} className="h-[150vh] relative z-0">
       <Canvas
-        frameloop={visible ? "always" : "never"}
+        frameloop={!visible ? "never" : software ? "demand" : "always"}
         dpr={[1, dpr]}
         camera={{ position: [0, 0, 100], fov: 50 }}
+        onCreated={({ gl }) => setSoftware(isSoftwareRenderer(gl))}
       >
         <PerformanceMonitor onDecline={() => setDpr(1)} />
         <Bulb onLoaded={onLoaded} />
-        <WavyPlane />
+        <WavyPlane animate={!software} />
         <Environment
           files="/studio_small_03_1k.hdr"
           background={false}

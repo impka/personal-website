@@ -15,6 +15,8 @@ export default function Bulb({ onLoaded }: { onLoaded: () => void }) {
   const { scene } = useGLTF("/light_bulb.glb");
   // on narrow screens, center the bulb under the heading instead of off to the left
   const compact = useThree((state) => state.size.width < 1024);
+  // in on-demand mode (software rendering), changes must request a frame themselves
+  const invalidate = useThree((state) => state.invalidate);
   // world-space width visible at the bulb's depth, so the bulb can sit at a fixed share of the screen
   const viewWidth = useThree(
     (state) =>
@@ -33,7 +35,8 @@ export default function Bulb({ onLoaded }: { onLoaded: () => void }) {
         }
       }
     });
-  }, [value, scene]);
+    invalidate();
+  }, [value, scene, invalidate]);
 
   useEffect(() => {
     if (scene && onLoaded) {
@@ -49,7 +52,11 @@ export default function Bulb({ onLoaded }: { onLoaded: () => void }) {
   const bind = useDrag(
     ({ offset: [x], tap }) => {
       if (tap) setValue((prev) => !prev);
-      else api.start({ rotY: x / 100 });
+      else {
+        api.start({ rotY: x / 100 });
+        // react-spring only advances when R3F renders a frame
+        invalidate();
+      }
     },
     { filterTaps: true },
   );
